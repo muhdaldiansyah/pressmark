@@ -1,0 +1,18 @@
+{
+  "name": "pressmark",
+  "version": "0.1.0",
+  "description": "Markdown and YAML to print-ready PDF: documents, letters, CVs, invoices and slides. Powered by Typst.",
+  "type": "module",
+  "bin": {
+    "pressmark": "./bin/pressmark.mjs"
+  },
+  "files": ["bin", "src", "templates", "filters", "assets"],
+  "scripts": {
+    "test": "node --test test/",
+    "examples": "node bin/pressmark.mjs build examples/*.md examples/*.yaml --out-dir output/examples"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["pdf", "typst", "markdown", "invoice", "cv", "resume", "letter", "slides"]
+}

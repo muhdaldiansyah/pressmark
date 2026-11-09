@@ -1,0 +1,47 @@
+template: invoice
+lang: id
+type: invoice            # invoice | quotation | receipt | purchase-order
+number: INV/2026/11/014
+date: 2026-11-09
+due: 2026-11-23
+reference: SL-PROP-2026-014
+currency: IDR
+place: Jakarta
+
+client:
+  name: Yoon The Valet
+  attention: u.p. Ibu Yoon Seo-yeon
+  address:
+    - Jl. Senopati No. 7
+    - Jakarta Selatan 12190
+  tax-id: 02.345.678.9-012.000
+
+subject: Pengembangan situs belanja — termin 1 dan 2
+
+items:
+  - description: Uang muka pengembangan (termin 1)
+    detail: 20% dari harga pengembangan
+    qty: 1
+    unit: termin
+    price: 3_000_000
+  - description: Halaman toko dan katalog (termin 2)
+    detail: Beranda, katalog, halaman produk, pencarian
+    qty: 1
+    unit: termin
+    price: 3_000_000
+  - description: Foto produk tambahan
+    detail: Retouch dan potong latar
+    qty: 24
+    unit: foto
+    price: 45_000
+    discount: 10%
+
+taxes:
+  - name: PPN
+    rate: 12%
+    base: 11/12          # DPP nilai lain
+paid: 3_000_000
+notes: Mohon cantumkan nomor invoice pada berita transfer.
+terms:
+  - Pembayaran paling lambat pada tanggal jatuh tempo.
+  - Keterlambatan pembayaran menggeser jadwal termin berikutnya.

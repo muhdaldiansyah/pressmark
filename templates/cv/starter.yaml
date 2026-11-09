@@ -1,0 +1,48 @@
+template: cv
+lang: en
+brand: false                 # a CV is personal; ignore any brand.yaml
+layout: single               # single (ATS-safe) | sidebar
+# accent: "#1f4e79"
+# photo: photo.jpg
+
+name: Your Name
+headline: Role you want · Your strongest area
+contact:
+  location: City, Country
+  phone: +62 812 0000 0000
+  email: you@example.com
+  linkedin: linkedin.com/in/you
+  # website: you.example
+  # github: github.com/you
+
+summary: >-
+  Two or three sentences: what you do, for how long, and the result you are
+  best at. Write for a reader who will spend seven seconds on this page.
+
+sections:
+  - title: Experience
+    entries:
+      - title: Job Title
+        org: Company
+        location: City
+        start: 2022-03
+        end: present
+        bullets:
+          - Start with a verb and end with a result, with a number when you have one.
+          - Keep each bullet to one or two lines.
+
+  - title: Education
+    entries:
+      - title: Degree, Major
+        org: University
+        date: 2014 – 2018
+
+  - title: Skills
+    # side: true             # in the sidebar layout, put this section in the sidebar
+    groups:
+      - label: Area
+        items: [Skill one, Skill two, Skill three]
+
+  - title: Certifications
+    items:
+      - Certificate name, year

@@ -1,0 +1,11 @@
+template: invoice
+lang: id
+type: receipt
+number: KW/2026/11/007
+date: 2026-11-09
+place: Jakarta
+currency: IDR
+client:
+  name: Yoon The Valet
+amount: 6_660_000
+for: Pembayaran termin 1 dan 2 pengembangan situs belanja (INV/2026/11/014)

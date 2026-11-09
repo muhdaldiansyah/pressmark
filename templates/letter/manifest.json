@@ -1,0 +1,7 @@
+{
+  "name": "letter",
+  "order": 2,
+  "description": "Formal letters, cover letters, statements, notices",
+  "source": "markdown",
+  "starter": "starter.md"
+}

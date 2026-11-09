@@ -1,0 +1,46 @@
+template: invoice
+lang: en                     # en | id
+type: invoice                # invoice | quotation | receipt | purchase-order
+number: INV-2026-001
+date: today
+due: 2026-12-01              # invoice; quotations use valid-until
+# reference: PO-1234
+currency: IDR                # IDR, USD, EUR, SGD, MYR, …
+# place: Jakarta             # shown before the date at the signature
+# status: paid               # draft | paid | overdue | void
+
+client:
+  name: Client Name
+  attention: Attn. Contact Person
+  address:
+    - Street and number
+    - City
+  # tax-id: 00.000.000.0-000.000
+
+# subject: What this invoice is for
+
+items:
+  - description: First item
+    detail: Optional second line
+    qty: 1
+    unit: package
+    price: 5_000_000
+  - description: Second item
+    qty: 10
+    unit: hour
+    price: 350_000
+    # discount: 10%          # per item: percent or amount
+
+# discount: 5%               # whole invoice: percent or amount
+taxes:
+  - name: VAT
+    rate: 11%
+    # base: 11/12            # taxable base as a fraction (e.g. PPN DPP nilai lain)
+# fees:
+#   - { label: Shipping, amount: 150_000 }
+# paid: 1_000_000            # shows "Paid" and "Balance due"
+# in-words: true             # amount in words (default on for lang: id)
+
+notes: Please quote the invoice number with your payment.
+terms:
+  - Payment due within 14 days.

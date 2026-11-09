@@ -1,0 +1,8 @@
+{
+  "name": "slides",
+  "order": 5,
+  "description": "16:9 presentations from Markdown",
+  "source": "markdown",
+  "starter": "starter.md",
+  "mode": "slides"
+}

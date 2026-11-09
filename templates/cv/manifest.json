@@ -1,0 +1,7 @@
+{
+  "name": "cv",
+  "order": 3,
+  "description": "CVs and résumés (single column ATS-safe, or sidebar)",
+  "source": "data",
+  "starter": "starter.yaml"
+}

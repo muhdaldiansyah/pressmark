@@ -1,0 +1,7 @@
+{
+  "name": "document",
+  "order": 1,
+  "description": "Reports, proposals, guides, SOPs, policies, minutes, contracts",
+  "source": "markdown",
+  "starter": "starter.md"
+}

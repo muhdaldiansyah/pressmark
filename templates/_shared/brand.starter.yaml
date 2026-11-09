@@ -1,0 +1,27 @@
+# brand.yaml — your organisation (or yourself), written once.
+# Every document in this folder and its subfolders uses it automatically.
+# A document can opt out with `brand: false` or point elsewhere with `brand: path`.
+
+name: Your Company
+tagline: What you do, in a few words
+# logo: logo.svg          # wide logo for headers (svg, png or jpg)
+# icon: icon.svg          # square mark for the centred letterhead
+address:
+  - Street and number
+  - City, postcode
+phone: +62 21 000 0000
+email: hello@example.com
+website: example.com
+tax-id: 00.000.000.0-000.000
+accent: "#1f4e79"         # used for headings, rules and highlights
+# font: Inter             # any installed font; Inter ships with pressmark
+
+bank:                     # shown on invoices
+  - bank: Bank Name
+    account: 000 000 0000
+    holder: Account Holder Name
+
+signer:                   # default signature on letters and invoices
+  name: Your Name
+  title: Director
+  # signature: signature.png

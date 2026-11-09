@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+
+# Build results: everything built inside the repo goes to output/
+# (npm run examples, --out-dir output/...). PDFs never belong in git;
+# use PNG screenshots for previews in docs.
+/output/
+*.pdf

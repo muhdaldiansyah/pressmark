@@ -1,0 +1,73 @@
+template: cv
+lang: en
+brand: false
+layout: sidebar
+accent: "#1f4e79"
+
+name: Nadia Prameswari
+headline: Senior Product Designer · Payments & design systems
+contact:
+  location: Bandung, Indonesia
+  phone: +62 812 3456 7890
+  email: nadia@example.com
+  linkedin: linkedin.com/in/nadiaprameswari
+  website: nadiaprameswari.example
+
+summary: >-
+  Product designer with eight years of experience in payments and commerce.
+  I design flows that remove steps rather than hide them, and I build the
+  design systems that let small teams ship consistently. Comfortable owning
+  research, interaction design and front-end prototypes end to end.
+
+sections:
+  - title: Experience
+    entries:
+      - title: Lead Product Designer
+        org: Kirana Pay
+        location: Jakarta
+        start: 2022-03
+        end: present
+        bullets:
+          - Redesigned merchant onboarding with compliance; drop-off fell from *41% to 18%* in one quarter.
+          - Led a team of four designers across checkout, disputes and merchant dashboard.
+          - Introduced weekly usability sessions; 60+ merchants interviewed in 2025.
+      - title: Product Designer
+        org: Tokoloka
+        location: Bandung
+        start: 2019-01
+        end: 2022-02
+        bullets:
+          - Built the Tokoloka design system (120 components) used by four product teams.
+          - Shipped the seller app redesign; daily active sellers grew 27% year on year.
+      - title: UI Designer
+        org: Studio Lumen
+        location: Jakarta
+        start: 2017-06
+        end: 2018-12
+        bullets:
+          - Designed marketing sites and e-commerce storefronts for 14 clients.
+
+  - title: Education
+    entries:
+      - title: B.Des. Visual Communication Design
+        org: Institut Teknologi Bandung
+        date: 2013 – 2017
+        text: Thesis on wayfinding in public transport apps.
+
+  - title: Skills
+    side: true
+    groups:
+      - label: Design
+        items: [Interaction design, Design systems, Prototyping, Usability testing]
+      - label: Tools
+        items: [Figma, Framer, Maze, Notion]
+      - label: Front-end
+        items: [HTML, CSS, React basics]
+      - label: Languages
+        items: [Indonesian (native), English (professional), German (A2)]
+
+  - title: Certifications
+    side: true
+    items:
+      - Google UX Design Certificate, 2021
+      - Nielsen Norman Group UX Certification (Interaction), 2023

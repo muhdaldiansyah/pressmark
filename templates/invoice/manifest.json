@@ -1,0 +1,7 @@
+{
+  "name": "invoice",
+  "order": 4,
+  "description": "Invoices, quotations, receipts (kuitansi), purchase orders",
+  "source": "data",
+  "starter": "starter.yaml"
+}

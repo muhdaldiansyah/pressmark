@@ -1,0 +1,37 @@
+template: invoice
+lang: en
+type: quotation
+number: Q-2026-031
+date: 2026-11-09
+valid-until: 2026-12-09
+currency: USD
+
+client:
+  name: Northwind Labs GmbH
+  attention: Attn. Hannah Weber
+  address: [Torstraße 120, 10119 Berlin, Germany]
+  email: hannah@northwind.example
+
+subject: Design system audit and component library
+
+items:
+  - description: Design system audit
+    detail: Inventory, accessibility review, recommendations report
+    qty: 1
+    price: 4800
+  - description: Component library build
+    detail: 40 components in Figma and React, documented
+    qty: 40
+    unit: component
+    price: 185.5
+  - description: Workshop for product teams
+    qty: 2
+    unit: day
+    price: 1200
+
+discount: 5%
+payment:
+  note: 50% on acceptance, 50% on delivery. Bank details are sent with the invoice.
+terms:
+  - Prices exclude VAT where applicable.
+  - Work starts within two weeks of acceptance.
