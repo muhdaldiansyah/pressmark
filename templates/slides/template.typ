@@ -90,7 +90,7 @@
   let numbers = get(d, "numbers", default: true)
 
   set document(title: plain(get(d, "title", default: "Slides")), author: plain(get(d, "author")))
-  set text(font: (font, fonts.sans), size: size, lang: lang, fill: ink)
+  set text(font: font-stack(font, fonts.sans), size: size, lang: lang, fill: ink)
   set par(justify: false, leading: 0.6em, spacing: 0.9em)
   pm-lang.update(lang)
   pm-accent.update(accent)

@@ -1,0 +1,8 @@
+# A whole book from chapter files: one PDF and one EPUB.
+template: book
+lang: id
+title: Catatan tentang Membaca
+author: Studio Lumen
+chapters: [chapter.md]
+output: book.pdf
+epub: book.epub

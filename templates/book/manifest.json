@@ -1,0 +1,8 @@
+{
+  "name": "book",
+  "order": 6,
+  "description": "Book chapters and long-form prose (13×19 cm, EB Garamond)",
+  "source": "markdown",
+  "starter": "starter.md",
+  "mode": "book"
+}

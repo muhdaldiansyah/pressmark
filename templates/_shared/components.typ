@@ -136,6 +136,17 @@
 
 // ---------------------------------------------------------------- tables
 
+/// Plain text of a piece of content (for measuring cell lengths).
+#let _plain(c) = {
+  if c == none { return "" }
+  if type(c) == str { return c }
+  if c.has("text") { return c.text }
+  if c.has("children") { return c.children.map(_plain).fold("", (a, b) => a + b) }
+  if c.has("body") { return _plain(c.body) }
+  if c.has("child") { return _plain(c.child) }
+  ""
+}
+
 /// Show rules for tables coming from Markdown (pandoc wraps each table in
 /// figure(align(center)[table(...)])): full width, light horizontal rules,
 /// bold header, vertically centred cells, tabular figures, breakable.
@@ -153,8 +164,16 @@
     if type(f.columns) == int and f.columns > 0 {
       f.columns = (auto,) * f.columns
     }
+    // Natural widths: when every cell is short (a grid of symbols, a score
+    // table) keep the table compact and centred; otherwise stretch the last
+    // column so the table spans the text width.
+    let compact = false
     if type(f.columns) == array and f.columns.len() > 0 and f.columns.all(c => c == auto) {
-      f.columns = (auto,) * (f.columns.len() - 1) + (1fr,)
+      // Header rows hold their cells as children; measure cell by cell.
+      let leaves = cells.map(c => if c.func() == table.header { c.children } else { (c,) }).flatten()
+      let longest = calc.max(0, ..leaves.map(c => _plain(c).clusters().len()))
+      compact = longest <= 4
+      if not compact { f.columns = (auto,) * (f.columns.len() - 1) + (1fr,) }
     }
     let cols = if type(f.at("align", default: auto)) == array { f.align } else { (auto,) }
     f.insert("align", (x, y) => {
@@ -171,7 +190,11 @@
         align(left, block(below: 0.6em, sticky: true, text(size: 0.88em, caption)))
       }
       show table.cell.where(y: 0): set text(weight: "semibold") if has-head
-      block(width: 100%, breakable: true, stroke: (bottom: 0.9pt + colors.ink), table(..f, ..cells))
+      if compact {
+        align(center, block(breakable: true, stroke: (bottom: 0.9pt + colors.ink), table(..f, ..cells)))
+      } else {
+        block(width: 100%, breakable: true, stroke: (bottom: 0.9pt + colors.ink), table(..f, ..cells))
+      }
     })
   }
   set table(inset: (x: 6pt, y: 5.5pt))

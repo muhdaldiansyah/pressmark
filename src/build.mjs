@@ -20,6 +20,7 @@ import { readSource } from "./source.mjs";
 import { checkFiles, resolveBrand } from "./brand.mjs";
 import { getTemplate } from "./templates.mjs";
 import { requireTool, run } from "./tools.mjs";
+import { buildEpub, coverImage, readBook, renderBookMain } from "./book.mjs";
 
 /** Typst string literal. */
 export function typstString(s) {
@@ -58,7 +59,8 @@ export function renderMain({ template, metaPath, brandPath, base, bodyPath }) {
 function markdownToTypst(source, template) {
   requireTool("pandoc");
   const args = [
-    "--from", "markdown",
+    // \( … \) and \[ … \] math, as written by many editors and LLM tools.
+    "--from", "markdown+tex_math_single_backslash",
     "--to", "typst",
     "--wrap", "preserve",
     "--lua-filter", FILTER,
@@ -80,8 +82,10 @@ function explainTypstError(stderr, workDir, source) {
     const msg = panic[1].replace(/\\"/g, '"').replace(/\\\\/g, "\\").replace(/^pressmark: /, "");
     return new PressmarkError(`${relative(process.cwd(), source.path) || source.path}: ${msg}`);
   }
+  // Symbol fallback fonts differ per OS; a missing one is expected noise.
   const cleaned = stderr
     .split(workDir).join("<build>")
+    .split("\n").filter((l) => !/warning: unknown font family/.test(l)).join("\n")
     .trim();
   return new PressmarkError(`Typst could not compile ${source.path}`, cleaned);
 }
@@ -103,6 +107,7 @@ export function build(file, opts = {}) {
     );
   }
   const template = getTemplate(name);
+  if (template.name === "book" && source.kind === "data") return buildBook(source, template, opts, started);
   if (template.source !== source.kind) {
     throw new PressmarkError(
       `The ${template.name} template reads ${template.source === "data" ? "a YAML file" : "a Markdown file"}, but ${file} is ${source.kind === "data" ? "YAML" : "Markdown"}.`,
@@ -136,6 +141,52 @@ export function build(file, opts = {}) {
     if (res.status !== 0) throw explainTypstError(res.stderr || "", workDir, source);
 
     return { pdf, template: template.name, brand: brandPath, ms: Date.now() - started, workDir: opts.keep ? workDir : null };
+  } finally {
+    if (!opts.keep) rmSync(workDir, { recursive: true, force: true });
+  }
+}
+
+/**
+ * A whole book from book.yaml: one PDF with title page, contents and every
+ * chapter, plus an EPUB when `epub:` is set (or opts.epub).
+ */
+function buildBook(source, template, opts, started) {
+  requireTool("typst");
+  const book = readBook(source);
+  const brandPath = resolveBrand(source);
+  const pdf = outputPath(source, opts.out, opts.outDir);
+  const workDir = mkdtempSync(join(tmpdir(), "pressmark-"));
+  const lang = book.fields.lang || "en";
+  try {
+    const parts = book.chapters.map((ch, i) => {
+      const metaPath = join(workDir, `meta-${i + 1}.yaml`);
+      writeFileSync(metaPath, ch.front.trim() ? ch.front + "\n" : "{}\n");
+      const bodyPath = join(workDir, `body-${i + 1}.typ`);
+      writeFileSync(bodyPath, markdownToTypst(ch, template));
+      return { metaPath, bodyPath };
+    });
+    const brandExpr = brandPath
+      ? `(data: yaml(${typstString(brandPath)}), base: ${typstString(dirname(brandPath) + "/")})`
+      : `(data: (:), base: "")`;
+    const mainPath = join(workDir, "main.typ");
+    writeFileSync(mainPath, renderBookMain({
+      templateFile: template.file, bookPath: source.path, brandExpr, base: source.dir, lang, parts, q: typstString,
+    }));
+    mkdirSync(dirname(pdf), { recursive: true });
+    const res = run("typst", ["compile", "--root", "/", "--font-path", FONTS_DIR, "--diagnostic-format", "short", mainPath, pdf]);
+    if (res.status !== 0) throw explainTypstError(res.stderr || "", workDir, source);
+
+    let epub = null;
+    const epubField = book.fields.epub;
+    if (epubField || opts.epub) {
+      const target = opts.outDir
+        ? join(resolve(opts.outDir), basename(epubField || pdf.replace(/\.pdf$/, ".epub")))
+        : resolve(source.dir, epubField || basename(pdf).replace(/\.pdf$/, ".epub"));
+      mkdirSync(dirname(target), { recursive: true });
+      const coverPng = coverImage(book, { workDir, templateFile: template.file, q: typstString });
+      epub = buildEpub(book, { workDir, out: target, coverPng });
+    }
+    return { pdf, epub, template: `book, ${book.chapters.length} chapters`, brand: brandPath, ms: Date.now() - started, workDir: opts.keep ? workDir : null };
   } finally {
     if (!opts.keep) rmSync(workDir, { recursive: true, force: true });
   }

@@ -186,7 +186,7 @@
   let place-date = if filled(get(d, "place")) { md(get(d, "place")) + [, ] + date } else { date }
 
   set document(title: plain(get(d, "subject", default: "Letter")), author: plain(if mode == "personal" { get(sender, "name") } else { b.name }))
-  set text(font: (font, fonts.sans), size: size, lang: lang, fill: colors.ink)
+  set text(font: font-stack(font, fonts.sans), size: size, lang: lang, fill: colors.ink)
   set par(justify: get(d, "justify", default: false), leading: 0.72em, spacing: 1.3em)
   pm-lang.update(lang)
   pm-accent.update(accent)

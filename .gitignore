@@ -7,3 +7,4 @@ node_modules/
 # use PNG screenshots for previews in docs.
 /output/
 *.pdf
+*.epub

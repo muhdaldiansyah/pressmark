@@ -20,7 +20,13 @@
   sans: "Inter",
   serif: "Libertinus Serif",
   mono: "DejaVu Sans Mono",
+  // Fallbacks for symbols the text fonts lack (chess pieces, arrows, …),
+  // tried in order; missing families are skipped.
+  symbols: ("Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans"),
 )
+
+/// Font list: the chosen family, a fallback family, then symbol fonts.
+#let font-stack(main, fallback) = (main, fallback) + fonts.symbols
 
 // ---------------------------------------------------------------- i18n
 

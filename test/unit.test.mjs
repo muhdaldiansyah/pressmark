@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { splitFrontMatter, topLevelFields, readSource } from "../src/source.mjs";
+import { splitFrontMatter, topLevelFields, topLevelList, readSource } from "../src/source.mjs";
+import { roman } from "../src/book.mjs";
 import { findBrandUpwards, resolveBrand } from "../src/brand.mjs";
 import { outputPath, renderMain, typstString } from "../src/build.mjs";
 import { getTemplate, listTemplates } from "../src/templates.mjs";
@@ -74,9 +75,20 @@ test("main.typ wires template, data, brand and body", () => {
   assert.match(main, /#include "\/tmp\/body.typ"/);
 });
 
-test("all five templates are registered with starters", () => {
+test("all six templates are registered with starters", () => {
   const names = listTemplates().map((t) => t.name);
-  assert.deepEqual(names, ["document", "letter", "cv", "invoice", "slides"]);
+  assert.deepEqual(names, ["document", "letter", "cv", "invoice", "slides", "book"]);
   for (const t of listTemplates()) assert.ok(t.starterPath.endsWith(t.source === "data" ? ".yaml" : ".md"));
   assert.throws(() => getTemplate("brochure"), /Unknown template/);
+});
+
+test("top-level lists: flow, block and single scalar", () => {
+  assert.deepEqual(topLevelList("chapters: [a.md, 'b c.md']\n", "chapters"), ["a.md", "b c.md"]);
+  assert.deepEqual(topLevelList("chapters:\n  - a.md\n  # note\n  - b.md\ntitle: x\n", "chapters"), ["a.md", "b.md"]);
+  assert.deepEqual(topLevelList("chapters: ch-*.md # all\n", "chapters"), ["ch-*.md"]);
+  assert.equal(topLevelList("title: x\n", "chapters"), null);
+});
+
+test("roman numerals", () => {
+  assert.deepEqual([1, 4, 8, 9, 14, 40, 1994].map(roman), ["I", "IV", "VIII", "IX", "XIV", "XL", "MCMXCIV"]);
 });

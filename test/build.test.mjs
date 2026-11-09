@@ -74,3 +74,13 @@ test("slides: title, section and content slides, notes left out", () => {
   has(r.text, "Rebuilding the Yoon The Valet store", "Where we are", "3 hours", "Questions?");
   if (r.text !== null) assert.ok(!r.text.includes("Keep this under two minutes"));
 });
+
+test("book: chapter opening, drop cap lead-in, running heads, compact table", () => {
+  const r = built("chapter.md");
+  has(r.text, "Membaca Pelan", "Contoh bab untuk template book");
+  if (r.text !== null) {
+    // Drop cap "A" is set apart; the lead-in follows in small caps.
+    assert.ok(/A\s*da cara membaca|ADA CARA MEMBACA|Ada cara membaca/i.test(squash(r.text)));
+    if (r.pages > 1) assert.ok(r.text.includes("Catatan tentang Membaca"));
+  }
+});

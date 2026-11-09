@@ -2,7 +2,7 @@
 --
 -- Metadata passed in by the CLI:
 --   pressmark-base  absolute directory of the source file (with trailing /)
---   pressmark-mode  "slides" to split the body into slides
+--   pressmark-mode  "slides" to split the body into slides, "book" for chapters
 --
 -- Markdown conventions handled here:
 --   ::: note | tip | warning | important     → #callout(kind: ...)[...]
@@ -12,7 +12,9 @@
 --   ::: notes                                → removed (speaker notes)
 --   <!-- pagebreak -->  or  \newpage         → #pagebreak()
 --   relative image paths                     → absolute (Typst root is /)
+--   **Label** paragraph before a table/code  → kept on the same page
 --   slides: # = section slide, ## = slide, --- = untitled slide
+--   book: the first paragraph is wrapped in #opener[...]
 
 local base = ""
 local mode = ""
@@ -133,9 +135,55 @@ local function split_slides(blocks)
   return out
 end
 
+-- ---------------------------------------------------------------- labels
+
+-- A paragraph that is only bold text ("**Gambar 7 — …**") directly before a
+-- table, code block or figure is its label: keep the two on the same page.
+local LABELLED = { Table = true, CodeBlock = true, Figure = true }
+
+local function is_label(b)
+  return b.t == "Para" and #b.content >= 1 and b.content[1].t == "Strong"
+    and (#b.content == 1 or (b.content[1].t == "Strong" and pandoc.utils.stringify(b.content[1]):match("^%a+%s*%d")))
+end
+
+local function stick_labels(blocks)
+  local out = {}
+  local i = 1
+  while i <= #blocks do
+    local b, nxt = blocks[i], blocks[i + 1]
+    if nxt and LABELLED[nxt.t] and is_label(b) then
+      table.insert(out, raw("#block(sticky: true)["))
+      table.insert(out, b)
+      table.insert(out, raw("]"))
+    else
+      table.insert(out, b)
+    end
+    i = i + 1
+  end
+  return out
+end
+
+-- ---------------------------------------------------------------- book
+
+-- The chapter's first paragraph gets the opener (drop cap, small caps).
+local function mark_opener(blocks)
+  for i, b in ipairs(blocks) do
+    if b.t == "Para" then
+      table.insert(blocks, i + 1, raw("]"))
+      table.insert(blocks, i, raw("#opener["))
+      return blocks
+    end
+    if b.t == "Header" then return blocks end
+  end
+  return blocks
+end
+
 function Pandoc(doc)
+  doc.blocks = stick_labels(doc.blocks)
   if mode == "slides" then
     doc.blocks = split_slides(doc.blocks)
+  elseif mode == "book" then
+    doc.blocks = mark_opener(doc.blocks)
   end
   return doc
 end

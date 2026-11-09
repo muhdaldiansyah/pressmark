@@ -1,7 +1,7 @@
 # pressmark
 
-Markdown and YAML in, print-ready PDF out. Five templates cover the documents
-most people write every week:
+Markdown and YAML in, print-ready PDF out. Six templates cover the documents
+most people write every week, plus long-form prose:
 
 | Template | Source | For |
 |---|---|---|
@@ -10,6 +10,7 @@ most people write every week:
 | `cv` | YAML | CVs and résumés: one ATS-safe column, or a sidebar layout |
 | `invoice` | YAML | invoices, quotations, receipts (kuitansi), purchase orders |
 | `slides` | Markdown | 16:9 presentations |
+| `book` | Markdown | book chapters; a `book.yaml` joins them into one PDF and one EPUB |
 
 Every template speaks English and Indonesian (`lang: en | id`), follows the
 conventions of that language (block letters vs. *surat dinas*, `$1,250.00` vs.
@@ -35,7 +36,9 @@ git clone <this repo> && cd pressmark && npm link
 pressmark check
 ```
 
-The Inter typeface ships in `assets/fonts` and is used automatically.
+Inter and EB Garamond ship in `assets/fonts` and are used automatically.
+Symbols the text fonts lack (chess pieces, arrows) fall back to the system's
+symbol font.
 
 ## How a document is chosen and built
 
@@ -109,6 +112,7 @@ Each template folder has a `README.md` with every field, a `starter` file
 - [cv](templates/cv/README.md)
 - [invoice](templates/invoice/README.md)
 - [slides](templates/slides/README.md)
+- [book](templates/book/README.md)
 
 `examples/` has one of each; `npm run examples` builds them into `output/examples/`.
 
@@ -131,7 +135,7 @@ src/                     CLI, source reading, brand lookup, build pipeline
 filters/pressmark.lua    pandoc filter: callouts, columns, slides, image paths
 templates/_shared/       design tokens, i18n, money & terbilang, components
 templates/<name>/        template.typ, manifest.json, starter, README.md
-assets/fonts/            Inter (SIL Open Font License)
+assets/fonts/            Inter and EB Garamond (SIL Open Font License)
 examples/                one example per template, sharing examples/brand.yaml
 test/                    node:test — unit, every example, edge cases
 ```

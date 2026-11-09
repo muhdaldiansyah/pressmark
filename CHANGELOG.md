@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- New `book` template: chapters typeset for reading (13×19 cm, EB Garamond,
+  drop cap, running heads, hyphenated justified text).
+- `book.yaml` joins chapter files into one book: PDF with title page,
+  contents and continuous numbering, plus an EPUB with a generated cover.
+- `\( … \)` and `\[ … \]` math in Markdown is typeset.
+- A bold label paragraph ("**Figure 7 — …**") stays on the page of the table
+  or code block that follows it; code blocks have no gaps between lines, so
+  box-drawing diagrams join up.
+- Tables whose cells are all short stay compact and centred instead of
+  stretching to the text width.
+- Symbol fallback fonts for glyphs the text fonts lack (e.g. chess pieces).
+
 ## 0.1.0 — 2026-11-09
 
 First version.

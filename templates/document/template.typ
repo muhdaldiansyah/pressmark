@@ -142,7 +142,7 @@
   }
 
   set document(title: plain(get(d, "title")), author: plain(get(d, "author")))
-  set text(font: (font, fonts.sans), size: size, lang: lang, fill: colors.ink)
+  set text(font: font-stack(font, fonts.sans), size: size, lang: lang, fill: colors.ink)
   set par(justify: get(d, "justify", default: false), leading: 0.72em, spacing: 1.05em)
   pm-lang.update(lang)
   pm-accent.update(accent)
@@ -205,8 +205,11 @@
   }
   show: markdown-tables.with(accent: accent)
 
-  show raw.where(block: true): it => block(width: 100%, fill: colors.fill, inset: (x: 10pt, y: 8pt), radius: 2pt,
-    text(font: fonts.mono, size: 0.85em, it))
+  show raw.where(block: true): it => block(width: 100%, fill: colors.fill, inset: (x: 10pt, y: 8pt), radius: 2pt, {
+    set par(leading: 0em, justify: false)
+    set text(font: fonts.mono, size: 0.85em, top-edge: "ascender", bottom-edge: "descender")
+    it
+  })
   show raw.where(block: false): it => box(fill: colors.fill, inset: (x: 2.5pt), outset: (y: 2.5pt), radius: 1.5pt,
     text(font: fonts.mono, size: 0.88em, it))
   show quote.where(block: true): it => block(

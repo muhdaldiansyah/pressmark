@@ -35,6 +35,29 @@ export function topLevelFields(yaml) {
   return fields;
 }
 
+/**
+ * A top-level list of scalars: `key: [a, b]`, a block list (`- a`), or a
+ * single scalar. Returns null when the key is absent.
+ */
+export function topLevelList(yaml, key) {
+  const lines = yaml.split(/\r?\n/);
+  const at = lines.findIndex((l) => l.match(new RegExp(`^${key}:(\\s|$)`)));
+  if (at < 0) return null;
+  const inline = lines[at].slice(key.length + 1).replace(/\s+#.*$/, "").trim();
+  if (inline.startsWith("[")) {
+    return inline.replace(/^\[|\]$/g, "").split(",").map(scalar).filter((v) => v !== null);
+  }
+  if (inline) return [scalar(inline)];
+  const items = [];
+  for (const l of lines.slice(at + 1)) {
+    if (/^\s*$/.test(l) || /^\s*#/.test(l)) continue;
+    const m = l.match(/^\s*-\s+(.*)$/);
+    if (!m) break;
+    items.push(scalar(m[1]));
+  }
+  return items;
+}
+
 /** Split a Markdown file into front matter (YAML text) and body. */
 export function splitFrontMatter(text) {
   const m = text.match(FRONT_MATTER);

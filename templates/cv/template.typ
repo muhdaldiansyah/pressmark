@@ -159,7 +159,7 @@
   }
 
   set document(title: plain(name) + " — CV", author: plain(name))
-  set text(font: (font, fonts.sans), size: size, lang: lang, fill: colors.ink)
+  set text(font: font-stack(font, fonts.sans), size: size, lang: lang, fill: colors.ink)
   set par(justify: false, leading: 0.66em, spacing: 0.9em)
   show link: it => it
   pm-lang.update(lang)

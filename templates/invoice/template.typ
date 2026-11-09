@@ -157,7 +157,7 @@
   let words = get(d, "in-words", default: lang == "id" or kind == "receipt")
 
   set document(title: title + " " + plain(get(d, "number")), author: plain(b.name))
-  set text(font: (font, fonts.sans), size: size, lang: lang, fill: colors.ink, number-width: "tabular")
+  set text(font: font-stack(font, fonts.sans), size: size, lang: lang, fill: colors.ink, number-width: "tabular")
   set par(justify: false, leading: 0.62em, spacing: 0.9em)
   pm-lang.update(lang)
   pm-accent.update(accent)

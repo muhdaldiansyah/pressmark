@@ -28,6 +28,7 @@ The template is chosen by the \`template:\` field in the file itself.
 Options
   --out <pdf>      output path (single file only); default: \`output:\` field or next to the source
   --out-dir <dir>  put every PDF in this folder (keeps the file names)
+  --epub           book.yaml: also build an EPUB (or set \`epub:\` in the file)
   --keep           keep the generated Typst files and print where they are
   --quiet          print errors only
   -h, --help       show this help
@@ -74,8 +75,9 @@ function cmdBuild(files, flags) {
   let failed = 0;
   for (const file of files) {
     try {
-      const r = build(file, { out: flags.out, outDir: flags["out-dir"], keep: flags.keep });
+      const r = build(file, { out: flags.out, outDir: flags["out-dir"], keep: flags.keep, epub: flags.epub });
       log(flags, `✓ ${rel(r.pdf)}  (${r.template}, ${r.ms} ms)`);
+      if (r.epub) log(flags, `✓ ${rel(r.epub)}`);
       if (r.workDir) log(flags, `  generated files kept in ${r.workDir}`);
     } catch (err) {
       if (!(err instanceof PressmarkError) || files.length === 1) throw err;
